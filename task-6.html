@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EduPortal </title>
+  <link rel="stylesheet" href="task-6.css">
+  
+</head>
+<body>
+  <div id="app" class="app" aria-live="polite">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">⚡ EduPortal</div>
+        <div class="nav" role="navigation" id="nav">
+          <button data-view="dashboard" class="active">Dashboard</button>
+          <button data-view="courses">Courses</button>
+          <button data-view="quizzes">Quizzes</button>
+          <button data-view="progress">Progress</button>
+          <button data-view="profile">Profile</button>
+          <button id="toggleAdminBtn">Switch to Admin</button>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="muted">Dark • Professional</div>
+        <div><button id="logoutBtn" class="btn ghost">Logout</button></div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;gap:12px;align-items:center">
+          <button id="menuToggle" class="btn ghost" style="display:none">☰</button>
+          <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"/></svg><span class="small">Search courses, quizzes...</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="profile" id="topProfile">
+            <img id="avatar" src="https://api.dicebear.com/6.x/identicon/svg?seed=student" alt="avatar">
+            <div id="topName">Guest</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEWS -->
+      <section id="viewArea">
+        <!-- Dashboard -->
+        <div id="dashboardView">
+          <div class="grid" style="margin-bottom:16px">
+            <div class="card">
+              <h3>Welcome back</h3>
+              <p class="muted" id="welcomeTxt">Please login or sign up to get started.</p>
+            </div>
+            <div class="card">
+              <h3>Your Progress</h3>
+              <div style="margin-top:8px">
+                <div class="muted">Overall completion</div>
+                <div class="progress" style="margin-top:8px"><span id="overallProgress"></span></div>
+                <div style="margin-top:8px" id="overallPercent">0% completed</div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Quick Actions</h3>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn" id="btnCreateCourse">Create Course</button>
+                <button class="btn ghost" id="btnEditProfile">Edit Profile</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <h3>Enrolled Courses</h3>
+            <div id="enrolledList" style="margin-top:12px"></div>
+          </div>
+
+          <div class="card">
+            <h3>Available Courses</h3>
+            <div id="courseList" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <!-- Courses -->
+        <div id="coursesView" style="display:none">
+          <div class="card" style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3>All Courses</h3>
+              <div><button class="btn" id="btnNewCourse">New Course</button></div>
+            </div>
+          </div>
+          <div id="allCourses" class="grid"></div>
+        </div>
+
+        <!-- Quizzes -->
+        <div id="quizzesView" style="display:none">
+          <div class="card">
+            <h3>Quizzes</h3>
+            <div id="quizList" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div id="progressView" style="display:none">
+          <div class="card">
+            <h3>Progress Tracker</h3>
+            <div id="progressDetails" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div id="profileView" style="display:none">
+          <div class="card">
+            <h3>Profile</h3>
+            <div style="display:flex;gap:14px;margin-top:12px">
+              <div style="flex:1">
+                <label>Name</label>
+                <input id="profileName" placeholder="Your full name">
+              </div>
+              <div style="width:140px">
+                <label>Role</label>
+                <select id="profileRole"><option value="student">Student</option><option value="admin">Admin</option></select>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn" id="saveProfile">Save</button>
+              <button class="btn ghost" id="resetProfile">Reset</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modals"></div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen" style="display:none">
+    <div class="login-card">
+      <h1>EduPortal</h1>
+      <p class="small">A demo student-teacher platform (local demo only).</p>
+      <div style="margin-top:16px;text-align:left">
+        <label>Email</label>
+        <input id="loginEmail" placeholder="you@example.com">
+        <label style="margin-top:8px">Password</label>
+        <input id="loginPass" type="password" placeholder="password">
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" id="loginBtn">Login</button>
+          <button class="btn ghost" id="showSignup">Sign up</button>
+        </div>
+        <div style="margin-top:10px;color:var(--muted);font-size:0.9rem">
+          Tip: use any email. Role "admin" can be activated in profile.
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="task-6.js"></script>
+</body>
+</html>
